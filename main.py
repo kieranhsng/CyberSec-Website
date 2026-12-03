@@ -1,13 +1,16 @@
-from fastapi import FASTAPI, Depends
+from fastapi import FastAPI, Depends
 from sqlalchemy.orm import Session
 from sqlalchemy import text
+
 from database import get_db
 
-app = FASTAPI()
+app = FastAPI()
+
 
 @app.get("/")
 def home():
     return {"message": "Website API is running!"}
+
 
 @app.get("/database-test")
 def database_test(db: Session = Depends(get_db)):
@@ -20,4 +23,3 @@ def database_test(db: Session = Depends(get_db)):
         "message": "Database connected successfully!",
         "database": result
     }
-
